@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰 화면 맞춤 (아이폰 노치·홈 막대 자리까지 씀) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>여행 지도 노트</title>
+  <!-- 주소창·상태 표시줄 색 (웹앱 바탕색과 같게) -->
+  <meta name="theme-color" content="#F5F6F3">
+  <!-- 탭 아이콘: 초록 지도 핀 (그림 파일 없이 글자로 그림) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C20 4 11 13 11 25c0 15 21 35 21 35s21-20 21-35C53 13 44 4 32 4z' fill='%230F5C3F'/%3E%3Ccircle cx='32' cy='25' r='8' fill='%23F2C230'/%3E%3C/svg%3E">
+  <style>
+    /* 페이지 전체를 웹앱 하나로 채움 (바깥 페이지는 스크롤 없음) */
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #F5F6F3; }
+    /* 아이폰: iframe 안에서는 노치·홈 막대 자리를 알 수 없어서, 바깥 페이지가 그만큼 비워 줌 */
+    #app {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      right: env(safe-area-inset-right, 0px);
+      bottom: env(safe-area-inset-bottom, 0px);
+      left: env(safe-area-inset-left, 0px);
+      width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+      height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      border: 0;
+      display: block;
+      background: #F5F6F3;
+    }
+    /* 주소를 아직 안 넣었을 때 안내 */
+    #guide {
+      display: none; max-width: 460px; margin: 12vh auto; padding: 18px 20px;
+      font: 15px/1.7 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #1E2326;
+      background: #fff; border: 1px solid #D5DBD7; border-left: 6px solid #0F5C3F; border-radius: 8px;
+    }
+    #guide code { background: #F5F6F3; padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <!--
+    ★ 여기 한 줄만 바꾸면 돼요 ★
+    앱스스크립트 편집기 → 배포 → 배포 관리 → 웹 앱 URL(…/exec 로 끝나는 주소)을 아래 따옴표 안에 붙여 넣기.
+    · 이 주소는 원래 누구나 여는 공개 주소라 여기에 적어도 괜찮아요. 아이디·비밀번호·키 같은 정보는 이 파일에 넣지 않아요.
+    · 코드를 고친 뒤에는 '새 배포'가 아니라 '배포 관리 → 연필(수정) → 버전: 새 버전'으로 배포해야 주소가 그대로예요.
+  -->
+  <script>
+    const APP_URL = 'https://script.google.com/macros/s/AKfycbwkxjmBDJPAa7xEvTD0JyfyI7r1WAidpT8kMpfMhJ7keUI-qo-h1iOnQxQd4imw9Vlw/exec';
+  </script>
+
+  <!--
+    iframe 허락 목록 (iframe 안에서도 웹앱 기능이 그대로 되게):
+      geolocation     = 내 위치 찾기
+      clipboard-read  = 복사한 사진을 '붙여넣기' 단추로 바로 넣기
+      clipboard-write = 공유 코드 복사
+      web-share       = 내보내기 파일을 아이폰 공유 메뉴로 보내기
+      fullscreen      = 사진 크게 보기 등 전체 화면
+    sandbox 는 일부러 넣지 않음 (넣으면 내려받기·새 창 열기·로그인 유지가 막힘)
+  -->
+  <iframe id="app" title="여행 지도 노트"
+          allow="geolocation; clipboard-read; clipboard-write; web-share; fullscreen"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+  <div id="guide">
+    <b>웹앱 주소를 아직 넣지 않았어요.</b><br>
+    이 파일(index.html)을 열어 <code>APP_URL</code> 줄의 따옴표 안에 앱스스크립트 웹 앱 주소(<code>…/exec</code>)를 붙여 넣어 주세요.
+  </div>
+
+  <script>
+    // 웹앱 주소가 제대로 들어 있으면 iframe 에 열고, 아니면 안내를 보여 줌
+    (function () {
+      const ok = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(APP_URL);
+      if (!ok) {
+        document.getElementById('app').style.display = 'none';
+        document.getElementById('guide').style.display = 'block';
+        return;
+      }
+      document.getElementById('app').src = APP_URL;
+    })();
+  </script>
+  <noscript>
+    <div style="padding:20px;font:15px/1.6 sans-serif">이 페이지는 자바스크립트가 켜져 있어야 열려요.</div>
+  </noscript>
+</body>
+</html>
